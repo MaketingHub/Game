@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#101811">
+<title>Real World AI Battle</title>
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}
+</script>
+</head>
+<body>
+  <video id="camera" autoplay playsinline muted></video>
+  <div id="cameraShade"></div>
+  <main id="app">
+    <header class="topbar">
+      <div class="brand"><span class="dot"></span><div><b>REAL WORLD</b><small>AI BATTLE</small></div></div>
+      <div class="status" id="cameraStatus">CAMERA OFF</div>
+    </header>
+
+    <section id="menu" class="panel">
+      <div class="eyebrow">AUGMENTED REALITY COMBAT</div>
+      <h1>YOUR WORLD.<br><em>YOUR BATTLE.</em></h1>
+      <p>Turn your camera view into a battle arena. Scan your surroundings, deploy training bots and survive.</p>
+      <label class="field-label" for="difficulty">DIFFICULTY</label>
+      <select id="difficulty"><option value="easy">Easy</option><option value="medium" selected>Medium</option><option value="hard">Hard</option></select>
+      <label class="field-label" for="enemyCount">ENEMY COUNT · 1–50</label>
+      <div class="range-row"><input id="enemyCount" type="range" min="1" max="50" value="8"><b id="enemyCountValue">8</b></div>
+      <label class="field-label" for="weaponSelect">CHOOSE ONE PRIMARY GUN</label>
+      <select id="weaponSelect">
+        <option value="rifle">Assault Rifle</option><option value="sniper">Sniper Rifle</option>
+        <option value="shotgun">Shotgun</option><option value="smg">Submachine Gun</option>
+        <option value="lmg">Light Machine Gun</option><option value="dmr">Marksman Rifle</option>
+        <option value="burst">Burst Rifle</option><option value="carbine">Carbine</option>
+        <option value="revolver">Heavy Revolver</option><option value="launcher">Launcher (training)</option>
+      </select>
+      <div class="loadout-note"><b>ALWAYS AVAILABLE</b><span>Combat Knife · Pistol · 250 primary rounds</span><span>5 Grenades + 5 Sticky Bombs for player and each bot</span></div>
+      <button id="startBtn" class="primary">ENABLE CAMERA & START</button>
+      <button id="demoBtn" class="secondary">TRY WITHOUT CAMERA</button>
+      <p class="hint">Camera access needs HTTPS or localhost. Camera video stays in this browser; it is not uploaded by this demo.</p>
+    </section>
+
+    <section id="scanPanel" class="panel hidden">
+      <div class="eyebrow">ENVIRONMENT SETUP</div>
+      <h2>Scan your surroundings</h2>
+      <p>Move your phone slowly to look around. This lightweight prototype uses the live camera as its battlefield background. Tap the screen to place virtual enemies.</p>
+      <div class="scan-meter"><span></span></div>
+      <button id="beginBattle" class="primary">BEGIN BATTLE</button>
+      <button id="backMenu" class="text-btn">Back to menu</button>
+    </section>
+
+    <section id="hud" class="hidden">
+      <div class="hud-top">
+        <div class="stat"><small>HEALTH</small><strong id="healthText">100</strong><div class="bar"><i id="healthBar"></i></div></div>
+        <div class="stat right"><small>ELIMINATIONS</small><strong id="kills">0</strong></div>
+      </div>
+      <div id="waveTag">WAVE 1 · HOSTILES 3</div>
+      <div id="crosshair"><i></i><b></b></div>
+      <div id="hitMarker">×</div>
+      <div class="hud-bottom">
+        <div class="weaponBox"><small id="weaponName">ASSAULT RIFLE</small><strong><span id="ammo">30</span><small> / </small><span id="reserve">250</span></strong><div class="quick-weapons"><button id="knifeBtn">KNIFE</button><button id="pistolBtn">PISTOL</button></div></div>
+        <div class="controls">
+          <button id="switchBtn" class="round">GUN</button>
+          <button id="reloadBtn" class="round">RELOAD</button>
+          <button id="grenadeBtn" class="round">GREN<br><b id="grenadeCount">5</b></button>
+          <button id="stickyBtn" class="round">STICKY<br><b id="stickyCount">5</b></button>
+          <button id="fireBtn" class="fire">FIRE</button>
+        </div>
+      </div>
+      <div id="toast"></div>
+      <div class="move-pad" id="movePad"><span>MOVE</span><i id="moveKnob"></i></div>
+      <div class="stance-controls"><button id="runBtn">RUN</button><button id="crouchBtn">CROUCH</button><button id="proneBtn">PRONE</button></div>
+      <button id="pauseBtn" class="pause">Ⅱ</button>
+    </section>
+
+    <section id="pausePanel" class="panel hidden">
+      <div class="eyebrow">MISSION PAUSED</div><h2>Take a breath.</h2>
+      <button id="resumeBtn" class="primary">RESUME</button>
+      <button id="restartBtn" class="secondary">RESTART</button>
+      <button id="exitBtn" class="text-btn">EXIT TO MENU</button>
+    </section>
+    <section id="endPanel" class="panel hidden">
+      <div class="eyebrow">MISSION REPORT</div><h2 id="endTitle">MISSION COMPLETE</h2>
+      <p id="endCopy"></p>
+      <button id="againBtn" class="primary">PLAY AGAIN</button>
+      <button id="homeBtn" class="text-btn">MAIN MENU</button>
+    </section>
+  </main>
+  <div id="threeLayer"></div>
+  <script type="module" src="game.js"></script>
+</body>
+</html>
